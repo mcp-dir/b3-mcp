@@ -1,0 +1,37 @@
+# Smithery configuration for Conector MCP.AI para a B3
+# Schema: https://smithery.ai/docs/build/project-config
+# Remote HTTP MCP — server hosted at https://api.mcp.ai/p_b3
+
+name: b3-mcp
+displayName: "Conector MCP.AI para a B3"
+description: >
+  Conecte a sua conta da **Área do Investidor da B3** ao Claude, ChatGPT e agentes de IA e pergunte sobre a sua carteira consolidada: posição por ativo, patrimônio e evolução, negociações, proventos (recebidos e a receber) e movimentação, de todas as corretoras num lugar só. Somente leitura, dado D-1.
+
+version: 0.1.1
+license: MIT
+homepage: https://github.com/mcp-dir/b3-mcp
+repository: https://github.com/mcp-dir/b3-mcp
+
+tags:
+  - b3
+  - brazil
+  - investments
+  - portfolio
+  - stocks
+  - dividends
+  - finance
+  - read-only
+
+# Remote HTTP MCP — sem startCommand local (servidor já hospedado)
+startCommand:
+  type: http
+  url: https://api.mcp.ai/p_b3
+
+auth:
+  type: oauth2
+  resourceMetadataUrl: https://api.mcp.ai/p_b3/.well-known/oauth-protected-resource
+  fallback:
+    type: agent-auth
+    description: >
+      Para clientes sem OAuth 2.1. O agente expõe uma tool authenticate(token).
+      Usuário gera o JWT em https://app.mcp.ai/agent-auth e cola no chat.
